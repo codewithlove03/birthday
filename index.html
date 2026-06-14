@@ -1,0 +1,2789 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 21st Birthday, Jigglypuff 💜</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --dp: #090115;
+        --mp: #1f0545;
+        --bp: #7c3aed;
+        --lp: #c084fc;
+        --rb: #1e3a8a;
+        --ph: #ec4899;
+        --pl: #f9a8d4;
+        --gold: #f59e0b;
+        --gl: #fde68a;
+        --white: #fff;
+        --ts: #e9d5ff;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 15% 0%, #2d0b5e 0%, transparent 55%),
+          radial-gradient(ellipse at 85% 100%, #0d1b5c 0%, transparent 55%),
+          radial-gradient(ellipse at 50% 50%, #140230 0%, #090115 100%);
+        background-attachment: fixed;
+        color: var(--ts);
+        font-family: "Cormorant Garamond", serif;
+        overflow-x: hidden;
+      }
+      #starsBg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      #floatLayer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .fi {
+        position: absolute;
+        animation:
+          fiFloat var(--fd, 6s) ease-in-out infinite,
+          fiSway var(--fs, 9s) ease-in-out infinite;
+        user-select: none;
+      }
+      @keyframes fiFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(var(--r0, 0deg));
+        }
+        50% {
+          transform: translateY(-22px) rotate(var(--r1, 4deg));
+        }
+      }
+      @keyframes fiSway {
+        0%,
+        100% {
+          margin-left: 0;
+        }
+        50% {
+          margin-left: 9px;
+        }
+      }
+      .page {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(9, 1, 21, 0.88);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(124, 58, 237, 0.18);
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 54px;
+      }
+      .nav-brand {
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.28em;
+        color: var(--pl);
+      }
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: "Cinzel", serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        color: rgba(168, 85, 247, 0.65);
+        text-decoration: none;
+        transition: color 0.2s;
+        text-transform: uppercase;
+      }
+      .nav-links a:hover {
+        color: var(--pl);
+      }
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      /* GLASS */
+      .glass {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow:
+          0 8px 40px rgba(0, 0, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      /* CONTAINER */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 80px 24px;
+      }
+
+      /* SECTION LABELS */
+      .sec-title {
+        font-family: "Cinzel", serif;
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        color: var(--gl);
+        text-align: center;
+        margin-bottom: 10px;
+        letter-spacing: 0.12em;
+        text-shadow: 0 0 30px rgba(253, 230, 138, 0.3);
+      }
+      .sec-sub {
+        text-align: center;
+        font-style: italic;
+        color: var(--pl);
+        font-size: 1.05rem;
+        margin-bottom: 14px;
+      }
+      .sec-divider {
+        width: 100px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 0 auto 44px;
+      }
+
+      /* FADE IN SCROLL */
+      .fu {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fu.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ═══════════════ HERO ═══════════════ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 90px 24px 60px;
+      }
+      .hero-tag {
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.38em;
+        color: var(--ph);
+        border: 1px solid rgba(236, 72, 153, 0.3);
+        border-radius: 30px;
+        padding: 6px 22px;
+        margin-bottom: 34px;
+        animation: pulseBorder 2.5s ease-in-out infinite;
+      }
+      @keyframes pulseBorder {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
+        }
+        50% {
+          box-shadow: 0 0 0 8px rgba(236, 72, 153, 0.1);
+        }
+      }
+      .hero-h1 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        color: #fff;
+        line-height: 1.05;
+        animation: glowText 3s ease-in-out infinite alternate;
+      }
+      @keyframes glowText {
+        from {
+          text-shadow:
+            0 0 50px rgba(168, 85, 247, 0.7),
+            0 0 100px rgba(236, 72, 153, 0.3);
+        }
+        to {
+          text-shadow:
+            0 0 70px rgba(192, 132, 252, 0.95),
+            0 0 130px rgba(249, 168, 212, 0.5);
+        }
+      }
+      .hero-age {
+        font-family: "Cinzel Decorative", serif;
+        font-size: clamp(1.8rem, 5vw, 3.5rem);
+        background: linear-gradient(
+          120deg,
+          var(--pl),
+          var(--lp),
+          var(--gl),
+          var(--ph)
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradShift 5s ease infinite;
+        margin: 10px 0 18px;
+      }
+      @keyframes gradShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .hero-name {
+        font-family: "Cinzel Decorative", serif;
+        font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+        color: #fff;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 20px rgba(124, 58, 237, 0.5);
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        font-style: italic;
+        color: rgba(233, 213, 255, 0.65);
+        margin-bottom: 24px;
+      }
+      .nicks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 0 0 28px;
+      }
+      .nick {
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        color: var(--pl);
+        background: rgba(124, 58, 237, 0.1);
+        border: 1px solid rgba(124, 58, 237, 0.32);
+        border-radius: 40px;
+        padding: 7px 18px;
+        transition: all 0.3s;
+        cursor: default;
+      }
+      .nick:hover {
+        background: rgba(236, 72, 153, 0.18);
+        border-color: var(--ph);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 18px rgba(236, 72, 153, 0.2);
+      }
+      .hero-meta {
+        font-family: "Cinzel", serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.2em;
+        color: var(--gl);
+      }
+      .hero-from {
+        margin-top: 8px;
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--pl);
+      }
+      /* Countdown */
+      .cdown {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 24px 0;
+      }
+      .cd-u {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(124, 58, 237, 0.1);
+        border: 1px solid rgba(124, 58, 237, 0.28);
+        border-radius: 14px;
+        padding: 12px 18px;
+        min-width: 66px;
+      }
+      .cd-n {
+        font-family: "Cinzel", serif;
+        font-size: 1.7rem;
+        color: var(--gl);
+        font-weight: 700;
+        line-height: 1;
+      }
+      .cd-l {
+        font-family: "Cinzel", serif;
+        font-size: 0.52rem;
+        letter-spacing: 0.2em;
+        color: rgba(168, 85, 247, 0.65);
+        margin-top: 4px;
+        text-transform: uppercase;
+      }
+      .cd-done {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1.5rem;
+        color: var(--ph);
+        text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        animation: glowText 2s ease-in-out infinite alternate;
+        padding: 10px;
+      }
+      .scroll-arr {
+        margin-top: 46px;
+        font-size: 1.8rem;
+        animation: arrBounce 2s ease-in-out infinite;
+        color: rgba(168, 85, 247, 0.45);
+      }
+      @keyframes arrBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(14px);
+        }
+      }
+
+      /* ═══════════════ OUR DAY ═══════════════ */
+      .day-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .day-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .day-text h3 {
+        font-family: "Cinzel", serif;
+        font-size: 1.45rem;
+        color: var(--gl);
+        margin-bottom: 16px;
+        letter-spacing: 0.08em;
+      }
+      .day-text p {
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--ts);
+        margin-bottom: 12px;
+      }
+      .detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-family: "Cinzel", serif;
+        font-size: 0.73rem;
+        letter-spacing: 0.12em;
+        color: var(--pl);
+      }
+
+      /* IMAGE PLACEHOLDERS */
+      .img-ph {
+        border: 2px dashed rgba(124, 58, 237, 0.32);
+        border-radius: 16px;
+        background: rgba(124, 58, 237, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: rgba(124, 58, 237, 0.48);
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-align: center;
+        padding: 20px;
+        gap: 8px;
+        transition: all 0.3s;
+        overflow: hidden;
+        position: relative;
+      }
+      .img-ph:hover {
+        border-color: var(--ph);
+        background: rgba(236, 72, 153, 0.06);
+        color: var(--pl);
+      }
+      .img-ph img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 14px;
+        display: none;
+      }
+      .img-ph img[src]:not([src=""]) {
+        display: block;
+      }
+      .cam {
+        font-size: 2.2rem;
+        opacity: 0.5;
+      }
+
+      /* ═══════════════ GIFT GRID ═══════════════ */
+      .gift-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      @media (max-width: 900px) {
+        .gift-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .gift-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .gc {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 26px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .gc::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--bp),
+          var(--ph),
+          var(--gold),
+          var(--rb)
+        );
+        border-radius: 20px 20px 0 0;
+      }
+      .gc:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 40px rgba(124, 58, 237, 0.2);
+      }
+      .gc-wide {
+        grid-column: span 2;
+      }
+      .gc-full {
+        grid-column: 1/-1;
+      }
+      @media (max-width: 900px) {
+        .gc-wide {
+          grid-column: span 1;
+        }
+        .gc-full {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 560px) {
+        .gc-wide,
+        .gc-full {
+          grid-column: span 1;
+        }
+      }
+      .gc-icon {
+        font-size: 2rem;
+        margin-bottom: 9px;
+        display: block;
+      }
+      .gc-title {
+        font-family: "Cinzel", serif;
+        font-size: 0.95rem;
+        color: var(--gl);
+        letter-spacing: 0.1em;
+        margin-bottom: 7px;
+      }
+      .gc-story {
+        font-size: 0.93rem;
+        line-height: 1.78;
+        color: rgba(233, 213, 255, 0.72);
+        margin-bottom: 16px;
+        font-style: italic;
+      }
+
+      /* BUTTON */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(124, 58, 237, 0.18);
+        border: 1px solid rgba(124, 58, 237, 0.42);
+        color: var(--pl);
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        padding: 9px 20px;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: all 0.25s;
+        outline: none;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: rgba(236, 72, 153, 0.28);
+        border-color: var(--ph);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 18px rgba(236, 72, 153, 0.22);
+      }
+
+      /* INTERACT AREA */
+      .ia {
+        margin-top: 14px;
+        border: 1px solid rgba(124, 58, 237, 0.18);
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.18);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 120px;
+      }
+
+      /* ─── RING ─── */
+      .ring-wrap {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        perspective: 400px;
+      }
+      .ring-gem-top {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 15px;
+        background: linear-gradient(135deg, #ddd6fe, #a855f7, #7c3aed);
+        clip-path: polygon(50% 0%, 100% 30%, 80% 100%, 20% 100%, 0% 30%);
+        filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.9));
+        z-index: 10;
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+      .ring-body {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        border: 11px solid transparent;
+        background:
+          linear-gradient(#150332, #150332) padding-box,
+          linear-gradient(135deg, #d97706, #fde68a, #f59e0b, #b45309, #fde68a)
+            border-box;
+        transform: translate(-50%, -50%) rotateX(55deg);
+        box-shadow:
+          0 4px 16px rgba(245, 158, 11, 0.4),
+          0 0 30px rgba(245, 158, 11, 0.12);
+        transition: all 0.5s;
+      }
+      .ring-body.spin {
+        animation: ringSpin 1.8s linear infinite;
+      }
+      @keyframes ringSpin {
+        0% {
+          transform: translate(-50%, -50%) rotateY(0deg) rotateX(55deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) rotateY(360deg) rotateX(55deg);
+        }
+      }
+      .rspark {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fde68a, transparent);
+        animation: sparkBlink 1.2s ease-in-out infinite;
+        opacity: 0;
+      }
+      @keyframes sparkBlink {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.4);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+
+      /* ─── MEMORY GAME ─── */
+      .mem-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+      .mc {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        border: 2px solid rgba(124, 58, 237, 0.32);
+        background: linear-gradient(
+          135deg,
+          rgba(30, 11, 70, 0.9),
+          rgba(15, 30, 80, 0.9)
+        );
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        transition: all 0.25s;
+        user-select: none;
+      }
+      .mc:hover:not(.flipped):not(.matched) {
+        border-color: var(--lp);
+        transform: scale(1.05);
+      }
+      .mc.flipped {
+        background: rgba(236, 72, 153, 0.12);
+        border-color: var(--ph);
+      }
+      .mc.matched {
+        background: rgba(245, 158, 11, 0.1);
+        border-color: var(--gold);
+        cursor: default;
+        animation: matchPop 0.4s ease;
+      }
+      @keyframes matchPop {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+      }
+      .mc-back {
+        color: rgba(124, 58, 237, 0.38);
+        font-size: 0.9rem;
+      }
+      .mc-front {
+        display: none;
+      }
+      .mc.flipped .mc-front,
+      .mc.matched .mc-front {
+        display: block;
+      }
+      .mc.flipped .mc-back,
+      .mc.matched .mc-back {
+        display: none;
+      }
+
+      /* ─── EARRINGS ─── */
+      .e-stage {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 46px;
+        padding: 8px;
+      }
+      .e-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .e-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #f9a8d4, #ec4899);
+        box-shadow: 0 0 8px rgba(236, 72, 153, 0.55);
+        margin-bottom: 2px;
+      }
+      .e-wire {
+        width: 1.5px;
+        height: 0;
+        background: linear-gradient(180deg, #fde68a, #f59e0b);
+        transition: height 0.85s ease;
+      }
+      .e-wire.show {
+        height: 28px;
+      }
+      .e-gem {
+        width: 15px;
+        height: 24px;
+        background: linear-gradient(135deg, #ddd6fe, #a855f7, #7c3aed, #c084fc);
+        clip-path: polygon(50% 0%, 100% 28%, 75% 100%, 25% 100%, 0% 28%);
+        box-shadow:
+          0 0 14px rgba(168, 85, 247, 0.6),
+          inset 0 1px 3px rgba(255, 255, 255, 0.3);
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.5s ease 0.65s;
+        animation: eSwing 3s ease-in-out infinite;
+      }
+      .e-gem.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+      @keyframes eSwing {
+        0%,
+        100% {
+          transform: rotate(-9deg);
+        }
+        50% {
+          transform: rotate(9deg);
+        }
+      }
+
+      /* ─── SKETCH CANVAS ─── */
+      #skCanvas {
+        border: 2px solid rgba(124, 58, 237, 0.28);
+        border-radius: 10px;
+        cursor: crosshair;
+        background: #fff;
+        touch-action: none;
+        max-width: 100%;
+        display: block;
+      }
+      .sk-tools {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+      .sk-col {
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        flex-shrink: 0;
+      }
+      .sk-col:hover,
+      .sk-col.active {
+        transform: scale(1.28);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+      }
+      .sk-btn {
+        padding: 4px 10px;
+        border-radius: 20px;
+        border: 1px solid rgba(124, 58, 237, 0.38);
+        background: rgba(124, 58, 237, 0.13);
+        color: var(--pl);
+        font-size: 0.62rem;
+        font-family: "Cinzel", serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .sk-btn:hover,
+      .sk-btn.active {
+        background: rgba(236, 72, 153, 0.28);
+        border-color: var(--ph);
+        color: #fff;
+      }
+
+      /* ─── JEWELRY BOX ─── */
+      .jscene {
+        perspective: 500px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .jbox {
+        position: relative;
+        width: 148px;
+        height: 88px;
+        transform-style: preserve-3d;
+      }
+      .jbox-base {
+        position: absolute;
+        bottom: 0;
+        width: 148px;
+        height: 62px;
+        background: linear-gradient(135deg, #5b21b6, #4c1d95, #3b0764);
+        border-radius: 3px 3px 10px 10px;
+        border: 2px solid rgba(196, 167, 255, 0.32);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .jbox-inner {
+        display: flex;
+        gap: 10px;
+        font-size: 1.3rem;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 0.65s ease 0.38s;
+      }
+      .jbox-inner.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .jbox-lid {
+        position: absolute;
+        top: 0;
+        width: 148px;
+        height: 36px;
+        background: linear-gradient(135deg, #7c3aed, #6b21a8, #5b21b6);
+        border-radius: 6px;
+        border: 2px solid rgba(196, 167, 255, 0.32);
+        box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.4);
+        transform-origin: top center;
+        transform: rotateX(0deg);
+        transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .jbox-lid.open {
+        transform: rotateX(-112deg);
+      }
+      .jbox-clasp {
+        width: 17px;
+        height: 11px;
+        border-radius: 5px;
+        background: linear-gradient(135deg, var(--gold), var(--gl));
+        box-shadow: 0 0 5px rgba(245, 158, 11, 0.55);
+      }
+
+      /* ─── FLOWER GARDEN ─── */
+      #garden {
+        width: 100%;
+        height: 175px;
+        position: relative;
+        background: linear-gradient(
+          180deg,
+          rgba(45, 11, 94, 0.18) 0%,
+          rgba(5, 55, 5, 0.1) 100%
+        );
+        border-radius: 12px;
+        border: 1px solid rgba(124, 58, 237, 0.22);
+        overflow: hidden;
+        cursor: crosshair;
+      }
+      .flower {
+        position: absolute;
+        bottom: 0;
+        transform-origin: bottom center;
+        animation: flBloom 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        pointer-events: none;
+      }
+      @keyframes flBloom {
+        0% {
+          transform: scale(0) translateY(20px);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+      .f-stem {
+        width: 2.5px;
+        background: linear-gradient(#34d399, #059669);
+        margin: 0 auto;
+      }
+      .f-head {
+        font-size: 1.55rem;
+        text-align: center;
+        line-height: 1;
+        animation: fSway 3s ease-in-out infinite;
+      }
+      @keyframes fSway {
+        0%,
+        100% {
+          transform: rotate(-4deg);
+        }
+        50% {
+          transform: rotate(4deg);
+        }
+      }
+      .g-hint {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: "Cinzel", serif;
+        font-size: 0.63rem;
+        letter-spacing: 0.25em;
+        color: rgba(124, 58, 237, 0.42);
+        pointer-events: none;
+        white-space: nowrap;
+        transition: opacity 0.4s;
+      }
+
+      /* ─── CHOCOLATES ─── */
+      .choc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        width: 100%;
+      }
+      .choc {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #4a1c0c, #6b2c14, #3d1509);
+        border: 2px solid rgba(160, 80, 20, 0.38);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        transition: all 0.35s;
+      }
+      .choc:hover:not(.open) {
+        transform: scale(1.06);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        border-color: var(--gold);
+      }
+      .choc.open {
+        background: rgba(236, 72, 153, 0.1);
+        border-color: rgba(236, 72, 153, 0.38);
+        cursor: default;
+        font-size: 0.54rem;
+        font-family: "Cinzel", serif;
+        color: var(--pl);
+        text-align: center;
+        padding: 5px;
+        line-height: 1.48;
+        letter-spacing: 0.04em;
+      }
+
+      /* ─── CAKE ─── */
+      .cake-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+      .candles-area {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        max-width: 280px;
+        justify-content: center;
+        margin-bottom: 3px;
+      }
+      .candle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+      }
+      .flame {
+        width: 8px;
+        height: 13px;
+        background: radial-gradient(
+          ellipse at 50% 30%,
+          #fff 0%,
+          #fde68a 40%,
+          #f59e0b 80%,
+          transparent 100%
+        );
+        border-radius: 50% 50% 20% 20%;
+        filter: blur(0.5px);
+        animation: flick 0.4s ease-in-out infinite alternate;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      @keyframes flick {
+        from {
+          transform: scaleX(1) scaleY(1.05);
+        }
+        to {
+          transform: scaleX(0.85) scaleY(0.95);
+        }
+      }
+      .candle.out .flame {
+        opacity: 0;
+        transform: scaleY(0);
+      }
+      .candle-body {
+        width: 7px;
+        height: 18px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, #f9a8d4, #c026d3, #ec4899);
+      }
+      .cake-t1 {
+        width: 198px;
+        height: 36px;
+        background: linear-gradient(135deg, #9333ea, #7c3aed, #6d28d9);
+        border-radius: 8px 8px 3px 3px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cinzel", serif;
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .cake-t2 {
+        width: 238px;
+        height: 44px;
+        background: linear-gradient(135deg, #ec4899, #db2777, #be185d);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cinzel", serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+      .cake-t3 {
+        width: 278px;
+        height: 50px;
+        background: linear-gradient(135deg, #d97706, #f59e0b, #b45309);
+        border-radius: 3px 3px 12px 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .cake-msg {
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: var(--pl);
+        margin-top: 8px;
+        text-align: center;
+      }
+
+      /* ─── LETTER ─── */
+      .letter-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+      }
+      .envelope {
+        width: 218px;
+        cursor: pointer;
+        transition: transform 0.3s;
+        user-select: none;
+      }
+      .envelope:hover {
+        transform: scale(1.04) rotate(-1deg);
+      }
+      .env-body {
+        width: 218px;
+        height: 148px;
+        background: linear-gradient(155deg, #2d0b5e, #1e3a8a 80%);
+        border: 2px solid rgba(124, 58, 237, 0.42);
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      }
+      .env-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 78px;
+        clip-path: polygon(0 0, 100% 0, 50% 52%);
+        background: linear-gradient(155deg, #3b0764, #1e40af);
+        transform-origin: top;
+        transform: rotateX(0deg);
+        transition: transform 0.8s ease;
+        z-index: 2;
+      }
+      .env-flap.open {
+        transform: rotateX(180deg);
+      }
+      .env-seal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 35px;
+        height: 35px;
+        background: radial-gradient(circle, var(--ph), #9d174d);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
+        z-index: 3;
+        transition: opacity 0.4s 0.3s;
+      }
+      .env-seal.gone {
+        opacity: 0;
+      }
+      .env-lines {
+        position: absolute;
+        bottom: 11px;
+        left: 15px;
+        right: 15px;
+        z-index: 1;
+      }
+      .env-line {
+        height: 1.5px;
+        background: rgba(124, 58, 237, 0.22);
+        margin-bottom: 7px;
+        border-radius: 1px;
+      }
+      .letter-out {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 1.4s ease;
+      }
+      .letter-out.open {
+        max-height: 750px;
+      }
+      .letter-paper {
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(124, 58, 237, 0.28);
+        border-radius: 14px;
+        padding: 32px;
+      }
+      .letter-paper p {
+        font-size: 1rem;
+        line-height: 1.95;
+        color: var(--ts);
+        margin-bottom: 14px;
+      }
+      .letter-sign {
+        font-family: "Cinzel", serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        color: var(--pl);
+        margin-top: 20px;
+      }
+
+      /* ═══════════════ 21 REASONS ═══════════════ */
+      .r-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+        gap: 10px;
+      }
+      .r-card {
+        border: 1px solid rgba(124, 58, 237, 0.28);
+        border-radius: 12px;
+        background: rgba(124, 58, 237, 0.07);
+        padding: 13px 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .r-num {
+        font-family: "Cinzel", serif;
+        font-size: 1.3rem;
+        color: rgba(168, 85, 247, 0.32);
+        font-weight: 700;
+        transition: all 0.3s;
+      }
+      .r-hint {
+        font-family: "Cinzel", serif;
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        color: rgba(124, 58, 237, 0.42);
+      }
+      .r-text {
+        display: none;
+        font-size: 0.67rem;
+        color: var(--pl);
+        font-style: italic;
+        line-height: 1.52;
+      }
+      .r-card.revealed {
+        background: rgba(236, 72, 153, 0.12);
+        border-color: rgba(236, 72, 153, 0.38);
+      }
+      .r-card.revealed .r-num {
+        font-size: 0.55rem;
+        color: var(--gold);
+      }
+      .r-card.revealed .r-hint {
+        display: none;
+      }
+      .r-card.revealed .r-text {
+        display: block;
+      }
+
+      /* ═══════════════ GALLERY ═══════════════ */
+      .gal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px;
+      }
+      @media (max-width: 600px) {
+        .gal-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .gal-slot {
+        aspect-ratio: 1;
+      }
+      .gal-slot.big {
+        grid-column: span 2;
+        aspect-ratio: unset;
+        height: 195px;
+      }
+      /* ═══════════════ GIFT GRID 2 (2-col) ═══════════════ */
+      .gift-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+      @media (max-width: 640px) {
+        .gift-grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ═══════════════ POEM SECTION ═══════════════ */
+      .poem-outer {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .poem-wrap {
+        background: rgba(255, 255, 255, 0.035);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(124, 58, 237, 0.22);
+        border-radius: 24px;
+        padding: 56px 48px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      @media (max-width: 600px) {
+        .poem-wrap {
+          padding: 36px 22px;
+        }
+      }
+      .poem-wrap::before {
+        content: "\201C";
+        position: absolute;
+        top: -28px;
+        left: 16px;
+        font-size: 9rem;
+        font-family: "Cinzel Decorative", serif;
+        color: rgba(124, 58, 237, 0.07);
+        line-height: 1;
+        pointer-events: none;
+      }
+      .poem-wrap::after {
+        content: "\201D";
+        position: absolute;
+        bottom: -56px;
+        right: 16px;
+        font-size: 9rem;
+        font-family: "Cinzel Decorative", serif;
+        color: rgba(124, 58, 237, 0.07);
+        line-height: 1;
+        pointer-events: none;
+      }
+      .poem-badge {
+        font-family: "Cinzel", serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.4em;
+        color: var(--ph);
+        border: 1px solid rgba(236, 72, 153, 0.28);
+        border-radius: 30px;
+        padding: 5px 18px;
+        display: inline-block;
+        margin-bottom: 24px;
+      }
+      .poem-title {
+        font-family: "Cinzel", serif;
+        font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+        color: var(--gl);
+        letter-spacing: 0.12em;
+        margin-bottom: 38px;
+        text-shadow: 0 0 28px rgba(253, 230, 138, 0.32);
+      }
+      .poem-body {
+        font-size: clamp(1rem, 1.8vw, 1.15rem);
+        line-height: 2.15;
+        color: var(--ts);
+      }
+      .stanza {
+        margin-bottom: 30px;
+      }
+      .pl {
+        display: block;
+        font-style: italic;
+      }
+      .pl-bold {
+        display: block;
+        font-style: normal;
+        font-family: "Cinzel", serif;
+        font-size: clamp(1rem, 2vw, 1.22rem);
+        letter-spacing: 0.1em;
+        color: var(--pl);
+        margin: 18px 0;
+      }
+      .poem-sign {
+        font-family: "Cinzel", serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        color: var(--pl);
+        margin-top: 38px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(124, 58, 237, 0.18);
+      }
+
+      /* ═══════════════ CONFETTI ═══════════════ */
+      .conf {
+        position: fixed;
+        top: -12px;
+        pointer-events: none;
+        z-index: 9999;
+        animation: confFall var(--cd) ease-in forwards;
+      }
+      @keyframes confFall {
+        0% {
+          top: -12px;
+          opacity: 1;
+          transform: translateX(0) rotate(0deg);
+        }
+        100% {
+          top: 110vh;
+          opacity: 0;
+          transform: translateX(var(--cx)) rotate(720deg);
+        }
+      }
+
+      /* ═══════════════ FOOTER ═══════════════ */
+      footer {
+        text-align: center;
+        padding: 50px 24px;
+        border-top: 1px solid rgba(124, 58, 237, 0.15);
+        font-family: "Cinzel", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        color: rgba(124, 58, 237, 0.42);
+      }
+      footer .hrt {
+        color: var(--ph);
+        display: inline-block;
+        animation: hrtPulse 1.4s ease-in-out infinite;
+      }
+      @keyframes hrtPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.38);
+        }
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--dp);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--bp);
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="starsBg"></canvas>
+    <div id="floatLayer"></div>
+
+    <div class="page">
+      <!-- NAV -->
+      <nav>
+        <div class="nav-brand">Happy 21st Birthday, Pree 💜</div>
+        <ul class="nav-links">
+          <li><a href="#ourday">Our Day</a></li>
+          <li><a href="#gifts">Gifts</a></li>
+          <li><a href="#reasons">21 Reasons</a></li>
+          <li><a href="#gallery">Memories</a></li>
+          <li><a href="#poem">The Poem</a></li>
+          <li><a href="#sketch">Sketchbook</a></li>
+        </ul>
+      </nav>
+
+      <!-- ═══════════ HERO ═══════════ -->
+      <section class="hero" id="hero">
+        <div class="hero-tag">June 15, 2026 · Godavari Botanical Garden</div>
+        <div class="hero-h1">Happy</div>
+        <div class="hero-age">21st Birthday</div>
+        <div class="hero-name">Pritika Nakarmi</div>
+        <div class="hero-sub">Also lovingly known as…</div>
+        <div class="nicks">
+          <span class="nick">🎵 Jigglypuff</span>
+          <span class="nick">🍓 Fruitiikaa</span>
+          <span class="nick">🌸 Pree</span>
+          <span class="nick">🌳 Tree</span>
+        </div>
+        <div id="cdRoot"></div>
+        <div class="hero-meta">Born June 15, 2005 · Turning 21 Today ✨</div>
+        <div class="hero-from">With all my love — Sonu, your Bobo 💜</div>
+        <div class="scroll-arr">↓</div>
+      </section>
+
+      <!-- ═══════════ OUR DAY ═══════════ -->
+      <div class="container" id="ourday">
+        <div class="sec-title fu">✦ Our Special Day ✦</div>
+        <div class="sec-divider"></div>
+        <div class="glass fu">
+          <div class="day-grid">
+            <div class="day-text">
+              <h3>A Royal Picnic For My Queen</h3>
+              <p>
+                You deserve a day as beautiful as you are. I planned every
+                single detail of this — just the two of us, in the lush gardens
+                of Godavari, with flowers and food and all the love I carry for
+                you.
+              </p>
+              <div class="detail">
+                <span>📍</span>Godavari Botanical Garden, Lalitpur
+              </div>
+              <div class="detail"><span>☀️</span>June 15, 2026 — Your Day</div>
+              <div class="detail">
+                <span>🧺</span>A Dry Picnic — Just You &amp; Me
+              </div>
+              <div class="detail">
+                <span>🎂</span>Celebrating 21 Glorious Years of You
+              </div>
+              <p
+                style="
+                  margin-top: 16px;
+                  font-style: italic;
+                  color: var(--pl);
+                  font-size: 1rem;
+                "
+              >
+                "Among every flower in this garden today, you are still the most
+                beautiful one."
+              </p>
+              <p
+                style="
+                  font-style: italic;
+                  color: rgba(233, 213, 255, 0.48);
+                  font-size: 0.88rem;
+                "
+              >
+                — from Bobo, with everything he has
+              </p>
+            </div>
+            <!-- 📸 TO ADD PHOTO: set the src attribute of the img tag below -->
+            <div class="img-ph fu" style="height: 260px" id="p0">
+              <img src="./images/image9.jpeg" alt="Our Picnic Day" />
+              <!-- <div class="cam">📸</div>
+        <div>Add Your Photo Here</div>
+        <div style="opacity:0.45;font-size:0.58rem;margin-top:2px;">Set src="" in the img inside #p0</div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ GIFTS ═══════════ -->
+      <!-- ═══════════ GIFTS — GROUP 1 ═══════════ -->
+      <div class="container" id="gifts">
+        <div class="sec-title fu">✦ Your Gifts Await ✦</div>
+        <div class="sec-sub fu">
+          Scroll through each one — I'll hand you the real thing right after 💜
+        </div>
+        <div class="sec-divider"></div>
+
+        <!-- FLOWERS · CAKE · CHOCOLATES -->
+        <div class="gift-grid">
+          <!-- FLOWERS -->
+          <div class="gc fu">
+            <span class="gc-icon">🌸</span>
+            <div class="gc-title">The Flowers</div>
+            <div class="gc-story">
+              "I searched for the most beautiful flowers in Godavari to bring
+              you today — but nothing in the garden could compete with you.
+              Still, I hope these make you smile. Click anywhere to make them
+              bloom."
+            </div>
+            <div
+              class="ia"
+              style="
+                padding: 0;
+                border: none;
+                background: none;
+                min-height: unset;
+              "
+            >
+              <div id="garden">
+                <div class="g-hint" id="gHint">
+                  ✦ click anywhere to bloom flowers ✦
+                </div>
+              </div>
+              <button
+                class="btn"
+                style="margin-top: 10px"
+                onclick="clearGarden()"
+              >
+                🍃 Clear Garden
+              </button>
+            </div>
+          </div>
+
+          <!-- CAKE -->
+          <div class="gc fu">
+            <span class="gc-icon">🎂</span>
+            <div class="gc-title">The Birthday Cake</div>
+            <div class="gc-story">
+              "21 candles for 21 years of you making this world a more
+              beautiful, brighter, more loving place. Click each candle to blow
+              it out — and make a wish!"
+            </div>
+            <div class="ia">
+              <div class="cake-wrap">
+                <div class="candles-area" id="candleArea"></div>
+                <div class="cake-t1">HAPPY BIRTHDAY</div>
+                <div class="cake-t2">Pritika 🌸</div>
+                <div class="cake-t3">21 · Forever Loved 💜</div>
+              </div>
+              <p class="cake-msg" id="cakeMsg">
+                Click each candle to blow it out! 💨🕯
+              </p>
+            </div>
+          </div>
+
+          <!-- CHOCOLATES -->
+          <div class="gc fu">
+            <span class="gc-icon">🍫</span>
+            <div class="gc-title">The Chocolates</div>
+            <div class="gc-story">
+              "Sweet things for the sweetest person I know. Every chocolate
+              hides a little message just for you. Unwrap them all, Fruitiikaa."
+            </div>
+            <div class="ia">
+              <div class="choc-grid" id="chocGrid"></div>
+              <p
+                id="chocDone"
+                style="
+                  display: none;
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.63rem;
+                  letter-spacing: 0.1em;
+                  color: var(--gold);
+                  text-align: center;
+                "
+              >
+                All unwrapped! You are sweeter than all of them 💜
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- /gift-grid group 1 -->
+
+        <!-- LETTER — full width -->
+        <div class="gc gc-full fu" style="margin-top: 22px">
+          <span class="gc-icon">💌</span>
+          <div class="gc-title">A Letter From Bobo</div>
+          <div class="gc-story">
+            "Words always feel too small for everything I feel for you. But I
+            tried anyway — because you deserve to hear it, even imperfectly."
+          </div>
+          <div
+            class="ia"
+            style="gap: 22px; flex-direction: column; min-height: unset"
+          >
+            <div class="letter-wrap">
+              <div
+                class="envelope"
+                id="env"
+                onclick="openLetter()"
+                title="Click to open 💜"
+              >
+                <div class="env-body">
+                  <div class="env-flap" id="envFlap"></div>
+                  <div class="env-seal" id="envSeal">💜</div>
+                  <div class="env-lines">
+                    <div class="env-line"></div>
+                    <div class="env-line" style="width: 74%"></div>
+                    <div class="env-line" style="width: 87%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="letter-out" id="letterOut">
+                <div class="letter-paper">
+                  <p
+                    style="
+                      font-family: &quot;Cinzel&quot;, serif;
+                      font-size: 0.78rem;
+                      letter-spacing: 0.18em;
+                      color: var(--gl);
+                      margin-bottom: 20px;
+                    "
+                  >
+                    To My Jigglypuff,
+                  </p>
+                  <p>
+                    Today you are 21. I keep thinking about how lucky I am —
+                    that the universe, out of everywhere and everyone, decided
+                    to put you in my life. I will never stop being grateful for
+                    that.
+                  </p>
+                  <p>
+                    You are my Tree — steady, quiet, and strong, growing even
+                    when nobody is watching. You are my Fruitiikaa — sweet in a
+                    way I could never fully describe in words. You are my Pree —
+                    beautiful in every single way that actually matters. And you
+                    are my Jigglypuff — the one who sang her way into every
+                    corner of my heart and absolutely refuses to leave.
+                  </p>
+                  <p>
+                    I know life has not always gone exactly as you dreamed.
+                    There are things you wanted that did not happen the way you
+                    planned. But I see you, Pritika. I see the fashion designer
+                    in you — your creativity, the spark in your eyes when you
+                    encounter something beautifully made. That dream is not
+                    gone. It is just resting. And I will be here cheering every
+                    single step of the way when you decide to pick it back up.
+                  </p>
+                  <p>
+                    The sketchbook and the pencil are not just gifts. They are a
+                    reminder, from me to you: you still have time. You still
+                    have the talent. And you have me — always, in every version
+                    of the life you choose to live.
+                  </p>
+                  <p>
+                    Thank you for letting me love you. Thank you for calling me
+                    Bobo. Thank you for being mine.
+                  </p>
+                  <p>
+                    Happy Birthday, my love. Here is to 21 — and to every single
+                    beautiful year after this one.
+                  </p>
+                  <div class="letter-sign">
+                    Forever yours,<br />
+                    Sonu &nbsp;—&nbsp; your Bobo 💜<br />
+                    <span
+                      style="
+                        font-size: 0.68rem;
+                        color: rgba(168, 85, 247, 0.48);
+                        letter-spacing: 0.1em;
+                      "
+                      >June 15, 2026 · Godavari Botanical Garden</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /gifts group 1 -->
+
+      <!-- ═══════════ 21 REASONS ═══════════ -->
+      <div class="container" id="reasons">
+        <div class="sec-title fu">✦ 21 Reasons I Love You ✦</div>
+        <div class="sec-sub fu">
+          One for every year 💜 — Tap each number to reveal
+        </div>
+        <div class="sec-divider"></div>
+        <div class="glass fu">
+          <div class="r-grid" id="rGrid"></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ GALLERY ═══════════ -->
+      <div class="container" id="gallery">
+        <div class="sec-title fu">✦ Our Moments ✦</div>
+        <div class="sec-sub fu">
+          Replace the placeholders below with your favorite photos together 📸
+        </div>
+        <div class="sec-divider"></div>
+        <div class="gal-grid">
+          <div class="gal-slot big img-ph fu" id="g1">
+            <img src="./images/image1.jpeg" alt="Favorite photo together" />
+            <!-- <div class="cam">📸</div>
+                <div>Favorite Photo Together</div>
+                <div style="font-size: 0.58rem; opacity: 0.45">img src in #g1</div> -->
+          </div>
+          <div class="gal-slot img-ph fu" id="g2">
+            <img src="./images/image7.jpeg" alt="Memory 1" />
+            <!-- <div class="cam">📷</div>
+            <div>Memory 1</div> -->
+          </div>
+          <div class="gal-slot img-ph fu" id="g3">
+            <img src="./images/image3.jpeg" alt="Memory 2" />
+            <!-- <div class="cam">📷</div>
+            <div>Memory 2</div> -->
+          </div>
+          <div class="gal-slot img-ph fu" id="g4">
+            <img src="./images/image4.jpeg" alt="Memory 3" />
+            <!-- <div class="cam">📷</div>
+            <div>Memory 3</div> -->
+          </div>
+          <div class="gal-slot img-ph fu" id="g5">
+            <img src="./images/image8.jpeg" alt="Memory 4" />
+            <!-- <div class="cam">📷</div>
+            <div>Memory 4</div> -->
+          </div>
+          <div class="gal-slot big img-ph fu" id="g6" style="height: 195px">
+            <img src="./images/image6.jpeg" alt="Best selfie together" />
+            <!-- <div class="cam">📸</div>
+            <div>Best Selfie Together</div>
+            <div style="font-size: 0.58rem; opacity: 0.45">img src in #g6</div> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ GIFTS — GROUP 2 ═══════════ -->
+      <div class="container" id="gifts2">
+        <div class="sec-title fu">✦ And There Is More ✦</div>
+        <div class="sec-sub fu">A few more things I picked just for you 💜</div>
+        <div class="sec-divider"></div>
+
+        <div class="gift-grid-2">
+          <!-- HAIRCLIPS -->
+          <div class="gc fu">
+            <span class="gc-icon">🎀</span>
+            <div class="gc-title">Hairclips × 2</div>
+            <div class="gc-story">
+              "Two clips — one for each side of that beautiful hair I love to
+              run my fingers through. Find all the matching pairs to unlock your
+              gift!"
+            </div>
+            <div class="ia">
+              <div class="mem-grid" id="memGrid"></div>
+              <div
+                id="memMsg"
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.63rem;
+                  letter-spacing: 0.12em;
+                  color: var(--pl);
+                  text-align: center;
+                "
+              >
+                Find all 6 matching pairs! 🎀
+              </div>
+            </div>
+          </div>
+
+          <!-- EARRINGS -->
+          <div class="gc fu">
+            <span class="gc-icon">💎</span>
+            <div class="gc-title">The Earrings</div>
+            <div class="gc-story">
+              "To frame the most beautiful face I have ever seen. Every jewel I
+              give you is a word my heart could never quite say out loud — but
+              tries to, every single day."
+            </div>
+            <div class="ia">
+              <div class="e-stage">
+                <div class="e-side">
+                  <div class="e-dot"></div>
+                  <div class="e-wire" id="ew1"></div>
+                  <div class="e-gem" id="eg1"></div>
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Cinzel&quot;, serif;
+                    font-size: 0.58rem;
+                    letter-spacing: 0.12em;
+                    color: rgba(168, 85, 247, 0.42);
+                    text-align: center;
+                    max-width: 68px;
+                    line-height: 1.7;
+                  "
+                >
+                  For The Most Beautiful Face
+                </div>
+                <div class="e-side">
+                  <div class="e-dot"></div>
+                  <div class="e-wire" id="ew2"></div>
+                  <div class="e-gem" id="eg2"></div>
+                </div>
+              </div>
+              <button class="btn" id="earBtn" onclick="revealEarrings()">
+                💜 Reveal Earrings
+              </button>
+            </div>
+          </div>
+
+          <!-- RING -->
+          <div class="gc fu">
+            <span class="gc-icon">💍</span>
+            <div class="gc-title">The Ring</div>
+            <div class="gc-story">
+              "A ring has no beginning and no end — just like my love for you.
+              Spin it and let it remind you that you are mine, forever and
+              always."
+            </div>
+            <div class="ia">
+              <div class="ring-wrap" id="ringWrap">
+                <div class="ring-gem-top" id="ringGem"></div>
+                <div class="ring-body" id="ringBody"></div>
+                <div
+                  class="rspark"
+                  id="rs1"
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    top: 10px;
+                    left: 30px;
+                    animation-delay: 0s;
+                  "
+                ></div>
+                <div
+                  class="rspark"
+                  id="rs2"
+                  style="
+                    width: 8px;
+                    height: 8px;
+                    top: 16px;
+                    right: 24px;
+                    animation-delay: 0.4s;
+                  "
+                ></div>
+                <div
+                  class="rspark"
+                  id="rs3"
+                  style="
+                    width: 5px;
+                    height: 5px;
+                    bottom: 18px;
+                    left: 22px;
+                    animation-delay: 0.8s;
+                  "
+                ></div>
+                <div
+                  class="rspark"
+                  id="rs4"
+                  style="
+                    width: 7px;
+                    height: 7px;
+                    bottom: 12px;
+                    right: 28px;
+                    animation-delay: 1.2s;
+                  "
+                ></div>
+              </div>
+              <button class="btn" id="ringBtn" onclick="spinRing()">
+                ✨ Spin The Ring
+              </button>
+            </div>
+          </div>
+
+          <!-- JEWELRY BOX -->
+          <div class="gc fu">
+            <span class="gc-icon">📦</span>
+            <div class="gc-title">The Jewelry Box</div>
+            <div class="gc-story">
+              "I bought you rings and earrings and clips — so I also got you the
+              box to keep them all safe. Every precious thing deserves a home.
+              Just like you have always been mine."
+            </div>
+            <div class="ia">
+              <div class="jscene" style="perspective: 500px">
+                <div class="jbox" id="jboxWrap">
+                  <div class="jbox-base">
+                    <div class="jbox-inner" id="jboxIn">
+                      💍&nbsp;&nbsp;💎&nbsp;&nbsp;🎀
+                    </div>
+                  </div>
+                  <div class="jbox-lid" id="jboxLid">
+                    <div class="jbox-clasp"></div>
+                  </div>
+                </div>
+              </div>
+              <p
+                id="jboxMsg"
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.63rem;
+                  letter-spacing: 0.1em;
+                  color: rgba(168, 85, 247, 0.45);
+                  text-align: center;
+                  margin-top: 4px;
+                "
+              >
+                A home for all your precious jewels
+              </p>
+              <button class="btn" id="jboxBtn" onclick="openBox()">
+                🔓 Open The Box
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- /gift-grid-2 -->
+      </div>
+      <!-- /gifts group 2 -->
+
+      <!-- ═══════════ POEM ═══════════ -->
+      <div class="container" id="poem">
+        <div class="poem-outer fu">
+          <div class="poem-wrap">
+            <div class="poem-badge">From Bobo, With Everything</div>
+            <div class="poem-title">For The Designer In You</div>
+            <div class="poem-body">
+              <div class="stanza">
+                <span class="pl">There was a girl who could see beauty</span>
+                <span class="pl">in the way a fabric falls,</span>
+                <span class="pl">in the curve of a collar,</span>
+                <span class="pl">in colors that shouldn't work together</span>
+                <span class="pl">but — in her hands — somehow always did.</span>
+              </div>
+
+              <div class="stanza">
+                <span class="pl-bold">That girl is still you, Pree.</span>
+              </div>
+
+              <div class="stanza">
+                <span class="pl">Life said: not yet.</span>
+                <span class="pl"
+                  >And you listened — because you are patient,</span
+                >
+                <span class="pl">and brave, and stronger than you know.</span>
+                <span class="pl">But dreams don't expire.</span>
+                <span class="pl"
+                  >They sit quietly in the corner of your heart,</span
+                >
+                <span class="pl">waiting for the day you decide</span>
+                <span class="pl">to pick them back up.</span>
+              </div>
+
+              <div class="stanza">
+                <span class="pl">This sketchbook is not just paper.</span>
+                <span class="pl">It is that waiting dream,</span>
+                <span class="pl">bound and given back to you</span>
+                <span class="pl"
+                  >by someone who has always believed in you</span
+                >
+                <span class="pl">more than you may know.</span>
+              </div>
+
+              <div class="stanza">
+                <span class="pl-bold">Open it. Pick up the pencil. Draw.</span>
+              </div>
+
+              <div class="stanza">
+                <span class="pl">The fashion designer in you never left.</span>
+                <span class="pl">She has been here all along —</span>
+                <span class="pl">patient, brilliant, waiting</span>
+                <span class="pl">for you to remember her.</span>
+              </div>
+
+              <div class="stanza">
+                <span class="pl">The world has been missing your vision.</span>
+                <span class="pl">And I have been waiting to see it</span>
+                <span class="pl">since the very first time</span>
+                <span class="pl">I watched your eyes light up.</span>
+              </div>
+            </div>
+            <div class="poem-sign">
+              — Sonu, your Bobo 💜<br />
+              <span
+                style="
+                  font-size: 0.68rem;
+                  color: rgba(168, 85, 247, 0.48);
+                  letter-spacing: 0.1em;
+                "
+                >June 15, 2026 · Godavari</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ SKETCHBOOK ═══════════ -->
+      <div class="container" id="sketch">
+        <div class="gc gc-full fu">
+          <span class="gc-icon">🎨</span>
+          <div class="gc-title">The Sketchbook &amp; Pencil</div>
+          <div class="gc-story">
+            "This canvas is yours. This pencil is yours. Create something only
+            you can create, Pree — the world has been waiting for your designs."
+          </div>
+          <div class="ia" style="gap: 10px">
+            <div class="sk-tools">
+              <div
+                class="sk-col active"
+                style="background: #111827"
+                data-c="#111827"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #ec4899"
+                data-c="#ec4899"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #a855f7"
+                data-c="#a855f7"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #3b82f6"
+                data-c="#3b82f6"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #f59e0b"
+                data-c="#f59e0b"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #10b981"
+                data-c="#10b981"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #ef4444"
+                data-c="#ef4444"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #f9a8d4"
+                data-c="#f9a8d4"
+                onclick="skCol(this)"
+              ></div>
+              <div
+                class="sk-col"
+                style="background: #fde68a"
+                data-c="#fde68a"
+                onclick="skCol(this)"
+              ></div>
+              <button class="sk-btn" id="skErase" onclick="skEraser()">
+                ✏ Eraser
+              </button>
+              <button class="sk-btn" onclick="skClear()">🗑 Clear</button>
+              <button class="sk-btn" onclick="skSave()">💾 Save Design</button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <span
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.6rem;
+                  letter-spacing: 0.1em;
+                  color: rgba(168, 85, 247, 0.65);
+                "
+                >Brush:</span
+              >
+              <input
+                type="range"
+                id="skSize"
+                min="1"
+                max="26"
+                value="4"
+                style="width: 90px; accent-color: #ec4899"
+              />
+              <span
+                id="skSzVal"
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.62rem;
+                  color: var(--pl);
+                "
+                >4px</span
+              >
+            </div>
+            <canvas id="skCanvas" width="560" height="260"></canvas>
+            <p
+              style="
+                font-family: &quot;Cinzel&quot;, serif;
+                font-size: 0.58rem;
+                letter-spacing: 0.12em;
+                color: rgba(168, 85, 247, 0.45);
+              "
+            >
+              ✨ The fashion world is waiting for your designs, Pree.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div>Made with <span class="hrt">💜</span> by Sonu, for Pritika</div>
+        <div style="margin-top: 8px">
+          June 15, 2026 · Happy 21st Birthday, Jigglypuff 🎵
+        </div>
+        <div style="margin-top: 5px; opacity: 0.38">🌳 🐼 🍫 ✨ 🌸 💜</div>
+      </footer>
+    </div>
+    <!-- /page -->
+    <script>
+      /* ══════════════════════════════════
+   STARS CANVAS
+══════════════════════════════════ */
+      (function () {
+        const c = document.getElementById("starsBg"),
+          ctx = c.getContext("2d");
+        let W,
+          H,
+          stars = [];
+        function init() {
+          W = c.width = window.innerWidth;
+          H = c.height = window.innerHeight;
+          stars = Array.from({ length: 230 }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 1.3 + 0.2,
+            spd: 0.008 + Math.random() * 0.035,
+            ph: Math.random() * Math.PI * 2,
+            col:
+              Math.random() < 0.12
+                ? "#f9a8d4"
+                : Math.random() < 0.1
+                  ? "#c084fc"
+                  : "#fff",
+          }));
+        }
+        let t = 0;
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          t += 0.012;
+          for (const s of stars) {
+            ctx.globalAlpha =
+              0.2 + 0.8 * (0.5 + 0.5 * Math.sin(s.ph + t * s.spd * 3));
+            ctx.fillStyle = s.col;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(draw);
+        }
+        init();
+        draw();
+        window.addEventListener("resize", init);
+      })();
+
+      /* ══════════════════════════════════
+   FLOATING ELEMENTS
+══════════════════════════════════ */
+      (function () {
+        const layer = document.getElementById("floatLayer");
+        const sets = [
+          { e: "🌳", n: 7, sz: [1.9, 3.3] },
+          { e: "🐼", n: 5, sz: [1.4, 2.6] },
+          { e: "🍫", n: 6, sz: [1.3, 2.2] },
+          { e: "🎵", n: 4, sz: [1.0, 1.8] },
+          { e: "💜", n: 5, sz: [0.9, 1.7] },
+          { e: "✨", n: 8, sz: [0.8, 1.5] },
+          { e: "🌸", n: 5, sz: [1.4, 2.2] },
+        ];
+        // Custom pink singing friends (Jigglypuff-inspired, original SVG)
+        for (let j = 0; j < 4; j++) {
+          const sz = 28 + Math.random() * 22;
+          const div = document.createElement("div");
+          div.className = "fi";
+          div.style.cssText = `left:${4 + Math.random() * 92}%;top:${3 + Math.random() * 93}%;opacity:${0.5 + Math.random() * 0.3};animation-delay:${Math.random() * 5}s,${Math.random() * 5}s;`;
+          div.style.setProperty("--fd", 4.5 + Math.random() * 5 + "s");
+          div.style.setProperty("--fs", 7 + Math.random() * 6 + "s");
+          div.style.setProperty("--r0", -6 + Math.random() * 12 + "deg");
+          div.style.setProperty("--r1", -6 + Math.random() * 12 + "deg");
+          const id = "jg" + j;
+          div.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="${id}" cx="38%" cy="30%"><stop offset="0%" stop-color="white" stop-opacity="0.45"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+      <circle cx="22" cy="23" r="17" fill="#fbb6ce" stroke="#f472b6" stroke-width="1.5"/>
+      <circle cx="22" cy="23" r="17" fill="url(#${id})" opacity="0.35"/>
+      <ellipse cx="15" cy="20" rx="4.5" ry="5" fill="white" stroke="#f472b6" stroke-width="1"/>
+      <ellipse cx="29" cy="20" rx="4.5" ry="5" fill="white" stroke="#f472b6" stroke-width="1"/>
+      <circle cx="15.5" cy="20.5" r="2.5" fill="#1e1b4b"/>
+      <circle cx="29.5" cy="20.5" r="2.5" fill="#1e1b4b"/>
+      <circle cx="16.2" cy="19.6" r="0.8" fill="white"/>
+      <circle cx="30.2" cy="19.6" r="0.8" fill="white"/>
+      <ellipse cx="22" cy="29" rx="5" ry="3" fill="#f472b6" opacity="0.48"/>
+      <ellipse cx="10" cy="11" rx="6" ry="5.5" fill="#fbb6ce" stroke="#f472b6" stroke-width="1.2"/>
+      <ellipse cx="34" cy="11" rx="6" ry="5.5" fill="#fbb6ce" stroke="#f472b6" stroke-width="1.2"/>
+      <text x="14" y="41" font-size="7" fill="rgba(124,58,237,0.7)">♪</text>
+    </svg>`;
+          layer.appendChild(div);
+        }
+        sets.forEach(({ e, n, sz }) => {
+          for (let i = 0; i < n; i++) {
+            const div = document.createElement("div");
+            div.className = "fi";
+            const s = sz[0] + Math.random() * (sz[1] - sz[0]);
+            div.textContent = e;
+            div.style.cssText = `left:${2 + Math.random() * 96}%;top:${1 + Math.random() * 97}%;font-size:${s}rem;opacity:${0.4 + Math.random() * 0.3};animation-delay:${Math.random() * 6}s,${Math.random() * 6}s;`;
+            div.style.setProperty("--fd", 4 + Math.random() * 7 + "s");
+            div.style.setProperty("--fs", 6 + Math.random() * 8 + "s");
+            div.style.setProperty("--r0", -12 + Math.random() * 24 + "deg");
+            div.style.setProperty("--r1", -12 + Math.random() * 24 + "deg");
+            layer.appendChild(div);
+          }
+        });
+      })();
+
+      /* ══════════════════════════════════
+   COUNTDOWN
+══════════════════════════════════ */
+      (function () {
+        const bday = new Date("2026-06-15T00:00:00");
+        const root = document.getElementById("cdRoot");
+        function render() {
+          const now = new Date(),
+            diff = bday - now;
+          if (diff <= 0 && now < new Date("2026-06-16T00:00:00")) {
+            root.innerHTML =
+              '<div class="cd-done">🎉 TODAY IS THE DAY! Happy Birthday Pritika! 🎉</div>';
+            return;
+          }
+          if (diff <= 0) {
+            root.innerHTML =
+              '<div class="cd-done">🎂 Happy Birthday Pritika! 💜</div>';
+            return;
+          }
+          const d = Math.floor(diff / 86400000),
+            h = Math.floor((diff % 86400000) / 3600000),
+            m = Math.floor((diff % 3600000) / 60000),
+            s = Math.floor((diff % 60000) / 1000);
+          root.innerHTML = `<div class="cdown">
+      <div class="cd-u"><div class="cd-n" id="cdd">${String(d).padStart(2, "0")}</div><div class="cd-l">Days</div></div>
+      <div class="cd-u"><div class="cd-n" id="cdh">${String(h).padStart(2, "0")}</div><div class="cd-l">Hours</div></div>
+      <div class="cd-u"><div class="cd-n" id="cdm">${String(m).padStart(2, "0")}</div><div class="cd-l">Mins</div></div>
+      <div class="cd-u"><div class="cd-n" id="cds">${String(s).padStart(2, "0")}</div><div class="cd-l">Secs</div></div>
+    </div>`;
+        }
+        render();
+        setInterval(() => {
+          const diff = bday - new Date();
+          if (diff <= 0) {
+            render();
+            return;
+          }
+          const d = Math.floor(diff / 86400000),
+            h = Math.floor((diff % 86400000) / 3600000),
+            m = Math.floor((diff % 3600000) / 60000),
+            s = Math.floor((diff % 60000) / 1000);
+          const dd = document.getElementById("cdd"),
+            dh = document.getElementById("cdh"),
+            dm = document.getElementById("cdm"),
+            ds = document.getElementById("cds");
+          if (dd) {
+            dd.textContent = String(d).padStart(2, "0");
+            dh.textContent = String(h).padStart(2, "0");
+            dm.textContent = String(m).padStart(2, "0");
+            ds.textContent = String(s).padStart(2, "0");
+          }
+        }, 1000);
+      })();
+
+      /* ══════════════════════════════════
+   RING
+══════════════════════════════════ */
+      let ringSpin = false;
+      function spinRing() {
+        ringSpin = !ringSpin;
+        const body = document.getElementById("ringBody"),
+          gem = document.getElementById("ringGem"),
+          btn = document.getElementById("ringBtn");
+        const sparks = document.querySelectorAll(".rspark");
+        if (ringSpin) {
+          body.classList.add("spin");
+          gem.style.opacity = "1";
+          sparks.forEach((s) => (s.style.opacity = "1"));
+          btn.textContent = "⏸ Stop Spinning";
+        } else {
+          body.classList.remove("spin");
+          gem.style.opacity = "0";
+          sparks.forEach((s) => (s.style.opacity = "0"));
+          btn.textContent = "✨ Spin The Ring";
+        }
+      }
+
+      /* ══════════════════════════════════
+   MEMORY GAME
+══════════════════════════════════ */
+      (function () {
+        const syms = ["🎀", "🌸", "⭐", "🦋", "🌺", "💎"];
+        let cards = [...syms, ...syms].sort(() => Math.random() - 0.5);
+        let flipped = [],
+          matched = 0,
+          locked = false;
+        const grid = document.getElementById("memGrid"),
+          msg = document.getElementById("memMsg");
+        cards.forEach((sym) => {
+          const div = document.createElement("div");
+          div.className = "mc";
+          div.innerHTML = `<span class="mc-front">${sym}</span><span class="mc-back">✦</span>`;
+          div.dataset.s = sym;
+          div.addEventListener("click", () => {
+            if (
+              locked ||
+              div.classList.contains("flipped") ||
+              div.classList.contains("matched")
+            )
+              return;
+            div.classList.add("flipped");
+            flipped.push(div);
+            if (flipped.length === 2) {
+              locked = true;
+              if (flipped[0].dataset.s === flipped[1].dataset.s) {
+                flipped.forEach((c) => c.classList.add("matched"));
+                matched += 2;
+                msg.textContent =
+                  matched === 12
+                    ? "🎀 All pairs found! Your hairclips await, Pree! 💜"
+                    : `✓ ${matched / 2} pair${matched > 2 ? "s" : ""} found!`;
+                flipped = [];
+                locked = false;
+              } else {
+                setTimeout(() => {
+                  flipped.forEach((c) => c.classList.remove("flipped"));
+                  flipped = [];
+                  locked = false;
+                }, 900);
+              }
+            }
+          });
+          grid.appendChild(div);
+        });
+      })();
+
+      /* ══════════════════════════════════
+   EARRINGS
+══════════════════════════════════ */
+      let earOpen = false;
+      function revealEarrings() {
+        earOpen = !earOpen;
+        [
+          document.getElementById("ew1"),
+          document.getElementById("ew2"),
+        ].forEach((w) => w.classList.toggle("show", earOpen));
+        if (earOpen) {
+          setTimeout(
+            () =>
+              [
+                document.getElementById("eg1"),
+                document.getElementById("eg2"),
+              ].forEach((g) => g.classList.add("show")),
+            550,
+          );
+          document.getElementById("earBtn").textContent = "✨ Hide Earrings";
+        } else {
+          [
+            document.getElementById("eg1"),
+            document.getElementById("eg2"),
+          ].forEach((g) => g.classList.remove("show"));
+          document.getElementById("earBtn").textContent = "💜 Reveal Earrings";
+        }
+      }
+
+      /* ══════════════════════════════════
+   SKETCHBOOK CANVAS
+══════════════════════════════════ */
+      (function () {
+        const canvas = document.getElementById("skCanvas");
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Faint fashion figure guide
+        ctx.strokeStyle = "rgba(168,85,247,0.1)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(190, 22, 10, 13, 0, 0, Math.PI * 2);
+        ctx.stroke(); // head
+        ctx.beginPath();
+        ctx.moveTo(190, 35);
+        ctx.lineTo(190, 90);
+        ctx.moveTo(168, 50);
+        ctx.lineTo(212, 50);
+        ctx.moveTo(190, 90);
+        ctx.lineTo(175, 138);
+        ctx.moveTo(190, 90);
+        ctx.lineTo(205, 138);
+        ctx.moveTo(168, 50);
+        ctx.lineTo(163, 82);
+        ctx.moveTo(212, 50);
+        ctx.lineTo(217, 82);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(168,85,247,0.1)";
+        ctx.font = "9px serif";
+        ctx.fillText("Your Design Here ✨", 8, 192);
+
+        let drawing = false,
+          col = "#111827",
+          sz = 4,
+          isEraser = false;
+
+        window.skCol = function (btn) {
+          document
+            .querySelectorAll(".sk-col")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          col = btn.dataset.c;
+          isEraser = false;
+          document.getElementById("skErase").classList.remove("active");
+        };
+        window.skEraser = function () {
+          isEraser = !isEraser;
+          document
+            .getElementById("skErase")
+            .classList.toggle("active", isEraser);
+          document
+            .querySelectorAll(".sk-col")
+            .forEach((b) => b.classList.remove("active"));
+        };
+        window.skClear = function () {
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        };
+        window.skSave = function () {
+          const a = document.createElement("a");
+          a.download = "pree-fashion-design.png";
+          a.href = canvas.toDataURL();
+          a.click();
+        };
+
+        document.getElementById("skSize").addEventListener("input", (e) => {
+          sz = parseInt(e.target.value);
+          document.getElementById("skSzVal").textContent = sz + "px";
+        });
+
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect(),
+            sx = canvas.width / r.width,
+            sy = canvas.height / r.height;
+          const cx = e.touches ? e.touches[0].clientX : e.clientX,
+            cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: (cx - r.left) * sx, y: (cy - r.top) * sy };
+        }
+        canvas.addEventListener("mousedown", (e) => {
+          drawing = true;
+          const p = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        });
+        canvas.addEventListener("mousemove", (e) => {
+          if (!drawing) return;
+          const p = getPos(e);
+          ctx.lineWidth = sz;
+          ctx.lineCap = ctx.lineJoin = "round";
+          ctx.strokeStyle = isEraser ? "#ffffff" : col;
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        });
+        canvas.addEventListener("mouseup", () => (drawing = false));
+        canvas.addEventListener("mouseleave", () => (drawing = false));
+        canvas.addEventListener(
+          "touchstart",
+          (e) => {
+            e.preventDefault();
+            drawing = true;
+            const p = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+          },
+          { passive: false },
+        );
+        canvas.addEventListener(
+          "touchmove",
+          (e) => {
+            e.preventDefault();
+            if (!drawing) return;
+            const p = getPos(e);
+            ctx.lineWidth = sz;
+            ctx.lineCap = ctx.lineJoin = "round";
+            ctx.strokeStyle = isEraser ? "#ffffff" : col;
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          },
+          { passive: false },
+        );
+        canvas.addEventListener("touchend", () => (drawing = false));
+      })();
+
+      /* ══════════════════════════════════
+   JEWELRY BOX
+══════════════════════════════════ */
+      let boxOpen = false;
+      function openBox() {
+        boxOpen = !boxOpen;
+        const lid = document.getElementById("jboxLid"),
+          inner = document.getElementById("jboxIn"),
+          btn = document.getElementById("jboxBtn"),
+          msg = document.getElementById("jboxMsg");
+        if (boxOpen) {
+          lid.classList.add("open");
+          setTimeout(() => inner.classList.add("vis"), 420);
+          msg.textContent = "✨ All your precious jewels, safe inside!";
+          btn.textContent = "🔒 Close The Box";
+        } else {
+          lid.classList.remove("open");
+          inner.classList.remove("vis");
+          msg.textContent = "A home for all your precious jewels";
+          btn.textContent = "🔓 Open The Box";
+        }
+      }
+
+      /* ══════════════════════════════════
+   FLOWER GARDEN
+══════════════════════════════════ */
+      (function () {
+        const garden = document.getElementById("garden"),
+          hint = document.getElementById("gHint");
+        const fl = ["🌸", "🌺", "🌼", "🌷", "💐", "🪷", "🌹", "🌻"];
+        let cnt = 0;
+        function bloom(x) {
+          cnt++;
+          if (cnt === 1) hint.style.opacity = "0";
+          const d = document.createElement("div");
+          d.className = "flower";
+          const stemH = 15 + Math.random() * 50;
+          d.innerHTML = `<div class="f-head">${fl[Math.floor(Math.random() * fl.length)]}</div><div class="f-stem" style="height:${stemH}px;"></div>`;
+          d.style.left =
+            Math.max(4, Math.min(garden.offsetWidth - 30, x - 12)) + "px";
+          garden.appendChild(d);
+        }
+        garden.addEventListener("click", (e) => {
+          const r = garden.getBoundingClientRect();
+          bloom(e.clientX - r.left);
+        });
+        garden.addEventListener(
+          "touchstart",
+          (e) => {
+            e.preventDefault();
+            const r = garden.getBoundingClientRect();
+            bloom(e.touches[0].clientX - r.left);
+          },
+          { passive: false },
+        );
+        window.clearGarden = function () {
+          document
+            .querySelectorAll("#garden .flower")
+            .forEach((f) => f.remove());
+          cnt = 0;
+          hint.style.opacity = "1";
+        };
+      })();
+
+      /* ══════════════════════════════════
+   CHOCOLATES
+══════════════════════════════════ */
+      (function () {
+        const msgs = [
+          "You are my favorite person in the world",
+          "Your laugh is my favorite sound",
+          "I love how creative you are",
+          "You make every day sweeter",
+          "My heart is yours — always",
+          "You are so brave and strong",
+          "I am endlessly proud of you",
+          "You inspire me every single day",
+          "Forever and always, you are mine 💜",
+        ];
+        const grid = document.getElementById("chocGrid");
+        let opened = 0;
+        msgs.forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "choc";
+          div.textContent = "🍫";
+          div.addEventListener("click", () => {
+            if (div.classList.contains("open")) return;
+            div.classList.add("open");
+            div.textContent = m;
+            opened++;
+            if (opened === msgs.length)
+              document.getElementById("chocDone").style.display = "block";
+          });
+          grid.appendChild(div);
+        });
+      })();
+
+      /* ══════════════════════════════════
+   CAKE & CANDLES
+══════════════════════════════════ */
+      (function () {
+        const area = document.getElementById("candleArea"),
+          msgEl = document.getElementById("cakeMsg");
+        let blown = 0;
+        for (let i = 0; i < 21; i++) {
+          const c = document.createElement("div");
+          c.className = "candle";
+          c.title = "Blow out candle " + (i + 1) + "!";
+          c.innerHTML =
+            '<div class="flame"></div><div class="candle-body"></div>';
+          c.addEventListener("click", () => {
+            if (c.classList.contains("out")) return;
+            c.classList.add("out");
+            blown++;
+            const left = 21 - blown;
+            if (left === 0) {
+              msgEl.textContent =
+                "🎉 All 21 blown out! Make your wish, Pritika! 🎉";
+              msgEl.style.color = "var(--gold)";
+              launchConfetti();
+            } else {
+              msgEl.textContent =
+                left +
+                " candle" +
+                (left > 1 ? "s" : "") +
+                " left… keep going! 💨";
+            }
+          });
+          area.appendChild(c);
+        }
+      })();
+
+      /* ══════════════════════════════════
+   CONFETTI
+══════════════════════════════════ */
+      function launchConfetti() {
+        const cols = [
+          "#ec4899",
+          "#a855f7",
+          "#3b82f6",
+          "#f59e0b",
+          "#22c55e",
+          "#f9a8d4",
+          "#c084fc",
+          "#fde68a",
+          "#fff",
+        ];
+        for (let i = 0; i < 140; i++) {
+          setTimeout(() => {
+            const div = document.createElement("div");
+            div.className = "conf";
+            div.style.setProperty("--cd", 1.8 + Math.random() * 2.2 + "s");
+            div.style.setProperty("--cx", -260 + Math.random() * 520 + "px");
+            div.style.left = Math.random() * 100 + "vw";
+            div.style.background =
+              cols[Math.floor(Math.random() * cols.length)];
+            div.style.borderRadius = Math.random() > 0.45 ? "50%" : "2px";
+            div.style.width = div.style.height = 6 + Math.random() * 8 + "px";
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 4200);
+          }, i * 22);
+        }
+      }
+
+      /* ══════════════════════════════════
+   LETTER
+══════════════════════════════════ */
+      let letterOpen = false;
+      function openLetter() {
+        if (letterOpen) return;
+        letterOpen = true;
+        document.getElementById("envFlap").classList.add("open");
+        setTimeout(() => {
+          document.getElementById("envSeal").classList.add("gone");
+          document.getElementById("letterOut").classList.add("open");
+        }, 650);
+      }
+
+      /* ══════════════════════════════════
+   21 REASONS
+══════════════════════════════════ */
+      (function () {
+        const reasons = [
+          "Your laugh could light up the darkest room in the world",
+          "The way you love with your whole heart, every single time",
+          "Your incredible natural eye for beauty in everything",
+          "You never give up on the people you love — never",
+          "The spark you carry for fashion and design",
+          "How you make even ordinary moments feel magical and special",
+          "Your bravery — even when you are scared inside",
+          "The warmth you make every single person feel around you",
+          "How you call me Bobo — only you do that",
+          "Your beautiful, stubborn, fiercely loving heart",
+          "The way your whole face changes when you smile",
+          "How fiercely you protect every person you love",
+          "Your strength — it amazes me more and more every day",
+          "The way you notice the small beautiful things others miss",
+          "Your creativity that lives in everything you do",
+          "How you grew from 2005 into this glorious, radiant 21",
+          "The way you hold my hand without even thinking about it",
+          "You make me genuinely want to be a better person",
+          "Your love for nature, gardens, and quiet beautiful spaces",
+          "Every nickname you have given me — and every one I gave you",
+          "Simply for being you — Pritika Nakarmi, my everything 💜",
+        ];
+        const grid = document.getElementById("rGrid");
+        reasons.forEach((r, i) => {
+          const div = document.createElement("div");
+          div.className = "r-card";
+          div.innerHTML = `<span class="r-num">${i + 1}</span><span class="r-hint">tap to reveal</span><span class="r-text">${r}</span>`;
+          div.addEventListener("click", () => div.classList.toggle("revealed"));
+          grid.appendChild(div);
+        });
+      })();
+
+      /* ══════════════════════════════════
+   SCROLL FADE IN
+══════════════════════════════════ */
+      (function () {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry, i) => {
+              if (entry.isIntersecting)
+                setTimeout(() => entry.target.classList.add("in"), i * 70);
+            });
+          },
+          { threshold: 0.07 },
+        );
+        document.querySelectorAll(".fu").forEach((el) => obs.observe(el));
+      })();
+    </script>
+  </body>
+</html>
